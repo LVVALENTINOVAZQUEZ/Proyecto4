@@ -1,10 +1,14 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { UsersModule } from './modules/Users/users.module';
+import { ProductsModule } from './modules/Products/products.module';
+import { AuthModule } from './modules/Auth/auth.module';
+import { LoggerMiddleware } from './middlewares/logger.middleware';
+
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [UsersModule, ProductsModule, AuthModule],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
+
