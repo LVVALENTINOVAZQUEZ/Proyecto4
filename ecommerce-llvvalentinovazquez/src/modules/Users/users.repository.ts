@@ -1,9 +1,10 @@
+import { identity } from "rxjs";
 import { User } from "./users.entity";
 
 export class UsersRepository {
     private users: User[] = [
         {
-           id: 1,
+           id: '1',
            email: 'pepe@hotmail.com',
            name: 'Pedro',
            password: 'pass!1234',
@@ -14,7 +15,7 @@ export class UsersRepository {
 
         },
         {
-           id:2,
+           id:'2',
            email: 'Carlos@hotmail.com',
            name: 'Carlos',
            password: 'pass!1234',
@@ -27,4 +28,39 @@ export class UsersRepository {
     findAll(): User[] {
         return this.users;
     }   
+    
+    findOne(id: string): User | undefined {
+        const userFound = this.users.find((user) => user.id == id)
+        return userFound;
+    }
+
+    addOne(newUser: User): string {
+        const newId = this.findAll().length + 1;
+        newUser.id = newId.toString();
+        this.users.push(newUser);
+        return `Usuario #${newUser.id} creado`;
+    }
+
+    update(id: string, updatedUser: User): string {
+        const index = this.users.findIndex((user) => user.id == id);
+    
+
+this.users[index].email = updatedUser.email
+this.users[index].name = updatedUser.name
+this.users[index].password = updatedUser.password
+this.users[index].address = updatedUser.address
+this.users[index].phone = updatedUser.phone
+this.users[index].country = updatedUser.country
+this.users[index].city = updatedUser.city
+    
+        return `Usuario #${index} actualizado`;
+    }
+
+delete(id: string): string {
+    const index = this.users.findIndex((user) => user.id == id);
+    this.users.splice(index, 1);
+
+    return `Usuario #${id} eliminado`;
 }
+}
+    
