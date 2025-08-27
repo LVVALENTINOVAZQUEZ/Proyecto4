@@ -1,15 +1,18 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put, Query } from "@nestjs/common";
 import { ProductsService } from "./products.service";
 import { Product } from "./products.entity";
 
 @Controller('products')
 export class ProductsController {
     constructor(private readonly producsService: ProductsService ){}
-    @Get()
+  @Get()
     @HttpCode(HttpStatus.OK)
-     getProductsList() {
-        return this.producsService.findAll();
-    }
+    getProductsList(
+    @Query('page') page: number = 1,
+    @Query('limit') limit: number = 5,
+) {
+    return this.producsService.findAll(page, limit);
+}
 
     @Post()
      @HttpCode(HttpStatus.CREATED)

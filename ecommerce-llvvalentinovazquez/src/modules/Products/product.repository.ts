@@ -21,9 +21,11 @@ export class ProductsRepository {
        
     ]
 
-    findAll(): Product[] {
-        return this.products;
-    }   
+  findAll(page: number = 1, limit: number = 5): Product[] {
+    const startIndex = (page - 1) * limit;
+    return this.products.slice(startIndex, startIndex + limit);
+}
+  
 
     findOne(id: string): Product | undefined {
             const productFound = this.products.find((product) => product.id == id)
