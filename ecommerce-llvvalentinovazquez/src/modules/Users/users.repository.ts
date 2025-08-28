@@ -2,6 +2,7 @@ import { identity } from "rxjs";
 import { User } from "./users.entity";
 
 export class UsersRepository {
+    // Removed duplicate findByEmail method implementation.
     private users: User[] = [
         {
            id: '1',
@@ -25,12 +26,18 @@ export class UsersRepository {
         }
     ]
 
-    findAll(): User[] {
-        return this.users;
-    }   
+    findAll(page: number = 1, limit: number = 5): User[] {
+        const startIndex = (page - 1) * limit;
+        return this.users.slice(startIndex, startIndex + limit);
+    }  
     
     findOne(id: string): User | undefined {
         const userFound = this.users.find((user) => user.id == id)
+        return userFound;
+    }
+
+    findByEmail(email: string): User | undefined {
+        const userFound = this.users.find((user) => user.email == email)
         return userFound;
     }
 

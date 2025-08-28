@@ -6,9 +6,10 @@ import { Product } from "./products.entity";
 @Injectable()
 export class ProductsService {
     constructor(private readonly productsRepository: ProductsRepository){}
-    findAll() {
-        return this.productsRepository.findAll();
-    }
+   findAll(page: number = 1, limit: number = 5): Product[] {
+    return this.productsRepository.findAll(page, limit);
+}
+
   addOne(createProduct: Product): string {
       this.productsRepository.addOne(createProduct);
       return `Nuevo usuario creado con #${createProduct.id}`; 
