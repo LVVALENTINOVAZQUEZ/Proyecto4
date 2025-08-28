@@ -4,6 +4,6 @@ import { Injectable } from "@nestjs/common";
 export class AuthService {
 
     getAuth() {
-        return 'Get all auth';
+        return 'Se llamó al endpoint auth';
     }
 }
