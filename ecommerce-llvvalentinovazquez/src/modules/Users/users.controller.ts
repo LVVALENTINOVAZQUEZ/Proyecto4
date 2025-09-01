@@ -9,7 +9,7 @@ export class UsersController{
     constructor(private readonly usersService: UsersService){}
 @Get()
 @HttpCode(HttpStatus.OK)
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
  getUsersList(@Query('page') page: number = 1,
  @Query('limit') limit: number = 5,
 ) {
@@ -27,7 +27,7 @@ addOne(@Body() createUser: User) {
 
 @Get(':id')
 @HttpCode(HttpStatus.OK)
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
 findOne(@Param('id') id: string) {
     return this.usersService.findOne(id);
 }
@@ -38,7 +38,7 @@ findOne(@Param('id') id: string) {
 update(@Param('id') id: string, @Body() updateUser: User) {
    
      if (validateUser(updateUser)){
-        return this.usersService.addOne(updateUser);
+        return this.usersService.update(id, updateUser);
     } else
     return 'Usuario no válido';
 }
