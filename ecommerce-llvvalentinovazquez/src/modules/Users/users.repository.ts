@@ -10,7 +10,7 @@ export class UsersRepository {
            name: 'Pedro',
            password: 'pass!1234',
            address: 'calle falsa 123',
-           phone: '555-1234',
+           phone: 555123,
            country: 'Mexico',
            city: 'Mexico',
 
@@ -21,7 +21,7 @@ export class UsersRepository {
            name: 'Carlos',
            password: 'pass!1234',
            address: 'calle falsa 555',
-           phone: '555-1234',
+           phone: 5551234,
            
         }
     ]

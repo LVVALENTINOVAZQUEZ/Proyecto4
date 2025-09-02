@@ -1,65 +1,100 @@
+import { InjectRepository } from "@nestjs/typeorm";
 import { Product } from "./products.entity";
+import { Category } from "src/categories/entities/categories.entity";
+import { Repository } from "typeorm";
+import * as data from '../../utils/sedeer.json'
 
 export class ProductsRepository {
-    private products: Product[] = [
-        {
-            id: '1',
-            name: 'Producto 1',
-            description: 'Descripción del producto 1',
-            price: 100,
-            stock: true,
-            imgUrl: 'https://example.com/producto1.jpg'
-        },
-        {
-            id: '2',
-            name: 'Producto 2',
-            description: 'Descripción del producto 2',
-            price: 200,
-            stock: false,
-            imgUrl: 'https://example.com/producto2.jpg'
-        },
-       
-    ]
+    constructor(
+        @InjectRepository(Product)
+        private productsRepository: Repository<Product>,
+        @InjectRepository(Category)
+        private categoriesRepository: Repository<Category>,
+    ){}
+    
+            async findAll(page: number = 1, limit: number = 5): Promise<Product[]> {
+                const products = await this.productsRepository.find({
+                    relations: {
+                        category: true,
+                    },
+                })
+             
+                let inStock = products.filter((product) => product.stock > 0)
 
-  findAll(page: number = 1, limit: number = 5): Product[] {
-    const startIndex = (page - 1) * limit;
-    return this.products.slice(startIndex, startIndex + limit);
-}
-  
+                const startIndex = (page - 1) * limit
+                const endIndex = startIndex + +limit
 
-    findOne(id: string): Product | undefined {
-            const productFound = this.products.find((product) => product.id == id)
-            return productFound;
-        }
-    
-        addOne(newProduct: Product): string {
-            const newId = this.findAll().length + 1;
-            newProduct.id = newId.toString();
-            this.products.push(newProduct);
-            return `Usuario #${newProduct.id} creado`;
-        }
-    
-        update(id: string, updatedProduct: Product): string {
-            const index = this.products.findIndex((product) => product.id == id);
-        
-    
+                inStock = inStock.slice(startIndex, endIndex)
 
-    this.products[index].name = updatedProduct.name
-    this.products[index].description = updatedProduct.description
-    this.products[index].price = updatedProduct.price
-    this.products[index].stock = updatedProduct.stock
-    this.products[index].imgUrl = updatedProduct.imgUrl
-    
-        
-            return `Usuario #${index} actualizado`;
-        }
-    
-    delete(id: string): string {
-        const index = this.products.findIndex((product) => product.id == id);
-        this.products.splice(index, 1);
-    
-        return `Usuario #${id} eliminado`;
-    }
-    }
+                return inStock
+            }
+             
+            async findOne(id: string) {
+                const product = await this.productsRepository.findOneBy({ id })
+
+
+                if ( !product ) {
+                    return 'Product not found'
+                }
+                
+                return product
+            }
+
+
+            async addProducts(){
+                const categories = await this.categoriesRepository.find()
+
+
+            data?.map(async (element) => {
+            const relatedCategory = categories.find(
+            (category) => category.name === element.category,
+            )
+
+                   const product = new Product()
+                   product.name = element.name
+                   product.description = element.description
+                   product.price = element.price
+                   product.stock = element.stock
+                   product.category = relatedCategory
+
+                   this.productsRepository
+                        .createQueryBuilder()
+                        .insert()
+                        .into(Product)
+                        .values(product)
+                        .orUpdate(['description', 'price', 'stock'], ['name'])
+                        .execute()
+
+                   
+                })
+
+                return 'Productos agregados'
+            }
+
+            async update(id: string, product: Product){
+                await this.productsRepository.update(id, product)
+
+                const updatedProduct = await this.productsRepository.findOneBy({ id })
+                  return updatedProduct
+            }
+               
+            async addOne(product: Partial<Product>): Promise<Partial<Product>> {
+                const newProduct = await this.productsRepository.save(product)
+
+                return newProduct
+            }
+
+
+            async remove(id: string): Promise<Partial<Product> | string> {
+                const product = await this.productsRepository.findOneBy({ id })
+
+                if(!product) {
+                    return 'Producto no encontrado'
+                }
+                    this.productsRepository.remove(product)
+
+                    return product
+                }
+            }
         
 
