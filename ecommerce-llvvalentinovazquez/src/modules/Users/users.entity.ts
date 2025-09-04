@@ -1,4 +1,4 @@
-import { Order } from "src/orders/entities/orders.entity";
+import { Order } from "src/modules/orders/entities/orders.entity";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

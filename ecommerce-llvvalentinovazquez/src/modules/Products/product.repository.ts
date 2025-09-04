@@ -1,8 +1,9 @@
 import { InjectRepository } from "@nestjs/typeorm";
 import { Product } from "./products.entity";
-import { Category } from "src/categories/entities/categories.entity";
+import { Category } from "src/modules/categories/entities/categories.entity";
 import { Repository } from "typeorm";
-import * as data from '../../utils/sedeer.json'
+import * as data from 'src/utils/seeder.json'
+
 
 export class ProductsRepository {
     constructor(
@@ -45,11 +46,24 @@ export class ProductsRepository {
                 const categories = await this.categoriesRepository.find()
 
 
-            data?.map(async (element) => {
-            const relatedCategory = categories.find(
-            (category) => category.name === element.category,
-            )
+           // NUEVO: Normalización del seeder para asegurar que sea un array
+        const productsData: any[] = Array.isArray(data) ? data : (data as any)?.default;
+        if (!Array.isArray(productsData)) {
+            console.error('❌ El seeder importado no es un array:', data);
+            throw new Error('seeder.json no exporta un array válido');
+        }
 
+        // NUEVO: Uso de for…of y comprobación si el producto ya existe
+        for (const element of productsData) {
+            const relatedCategory = categories.find(
+                (category) => category.name === element.category,
+            )
+              // NUEVO: Comprobación si el producto ya existe
+            const productExists = await this.productsRepository.findOne({
+                where: { name: element.name },
+            })
+
+            if (!productExists) { // solo se inserta si no existe
                    const product = new Product()
                    product.name = element.name
                    product.description = element.description
@@ -57,16 +71,16 @@ export class ProductsRepository {
                    product.stock = element.stock
                    product.category = relatedCategory
 
-                   this.productsRepository
+                   await this.productsRepository
                         .createQueryBuilder()
                         .insert()
                         .into(Product)
                         .values(product)
                         .orUpdate(['description', 'price', 'stock'], ['name'])
                         .execute()
-
+            }
                    
-                })
+                }
 
                 return 'Productos agregados'
             }

@@ -1,5 +1,5 @@
-import { Category } from "src/categories/entities/categories.entity";
-import { OrderDetail } from "src/orders/entities/orders-details.entity";
+import { Category } from "src/modules/categories/entities/categories.entity";
+import { OrderDetail } from "src/modules/orders/entities/orders-details.entity";
 import { Column, Entity, JoinColumn, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 
@@ -46,7 +46,7 @@ export class Product {
 
   @Column({ 
   type: 'text',
-  default: 'https://assets.soyhenry.com/LOGO-REDES-01_og.jpg';
+  default: 'https://assets.soyhenry.com/LOGO-REDES-01_og.jpg'
   })
   imaUrl: string;
 

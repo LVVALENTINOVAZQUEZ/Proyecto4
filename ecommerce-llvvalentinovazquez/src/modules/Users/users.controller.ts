@@ -34,7 +34,7 @@ findOne(@Param('id') id: string) {
 
 @Put(':id')
 @HttpCode(HttpStatus.OK)
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
 update(@Param('id') id: string, @Body() updateUser: User) {
    
      if (validateUser(updateUser)){
@@ -45,7 +45,7 @@ update(@Param('id') id: string, @Body() updateUser: User) {
 
 @Delete(':id')
 @HttpCode(HttpStatus.OK)
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
 remove(@Param('id') id: string) {
     return this.usersService.remove(id);
 }
