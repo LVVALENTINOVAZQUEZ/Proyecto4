@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { OrdersRepository } from './orders.repository';
-import { Order } from './entities/orders.entity';
+import { CreateOrderDto } from './dto/create-orders.dto';
 
 @Injectable()
 export class OrdersService {
   constructor(private readonly ordersRepository: OrdersRepository) {}
 
-  async create(orderData: Partial<Order>, detailData: any) {
-    return this.ordersRepository.create(orderData, detailData);
+  async addOrder(createOrderDto: CreateOrderDto) {
+    return this.ordersRepository.addOrder(createOrderDto);
   }
 
   async findAll() {
@@ -15,6 +15,6 @@ export class OrdersService {
   }
 
   async findOne(id: string) {
-    return this.ordersRepository.findOne(id);
+    return this.ordersRepository.getOrder(id);
   }
 }

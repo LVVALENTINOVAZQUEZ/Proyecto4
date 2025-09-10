@@ -2,17 +2,16 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn
 import { OrderDetail } from "./orders-details.entity";
 import { User } from "src/modules/Users/users.entity";
 
-
 @Entity()
 export class Order {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   date: Date;
 
-  @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order)
-  @JoinColumn({ name: 'order_detail_id' }) // esto es la entidad 'dueño' de la relación --- tiene la FK
+  @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order, { cascade: true })
+  @JoinColumn({ name: 'order_detail_id' })
   orderDetail: OrderDetail;
 
   @ManyToOne(() => User, (user) => user.orders)

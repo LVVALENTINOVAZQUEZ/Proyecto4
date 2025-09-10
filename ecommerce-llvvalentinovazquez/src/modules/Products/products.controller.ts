@@ -6,6 +6,7 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
   Query,
@@ -34,7 +35,7 @@ export class ProductsController {
   
   @Get(':id')
   @HttpCode(HttpStatus.OK)
-  async findOne(@Param('id') id: string) {
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
     return await this.productsService.findOne(id);
   }
 
@@ -64,16 +65,15 @@ async addOne(@Body() createProduct: Product) {
 @Put(':id')
 @UseGuards(AuthGuard)
 @HttpCode(HttpStatus.OK)
-async update(@Query('id') id: string, @Body() updateProduct: Product) {
-  if (!validateProduct(updateProduct)) return 'Producto no válido';
-  return await this.productsService.update(id, updateProduct);
+async update(@Query('id', ParseUUIDPipe) id: string, @Body() updateProduct: Product) {
+  return await this.productsService.update(id, updateProduct)
 }
 
 
   @Delete(':id')
   @UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
-  async remove(@Param('id') id: string) {
+  async remove(@Param('id', ParseUUIDPipe) id: string) {
     return await this.productsService.remove(id);
   }
 }

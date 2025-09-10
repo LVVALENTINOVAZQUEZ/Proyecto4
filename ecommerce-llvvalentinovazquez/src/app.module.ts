@@ -10,6 +10,7 @@ import { AppService } from './app.service';
 import typeorm from './config/typeorm';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { OrdersModule } from './modules/orders/orders.module';
+import { FileUploadModule } from './file-upload/file-upload.module';
 
 
 @Module({
@@ -26,7 +27,8 @@ ProductsModule,
 UsersModule,
 AuthModule,
 CategoriesModule,
-OrdersModule,  
+OrdersModule,
+FileUploadModule,  
 ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,5 +1,6 @@
-import { Controller, Get, Post, Param, Body, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Param, Body, HttpCode, HttpStatus, ParseUUIDPipe } from '@nestjs/common';
 import { OrdersService } from './orders.service';
+import { CreateOrderDto } from './dto/create-orders.dto';
 
 @Controller('orders')
 export class OrdersController {
@@ -7,8 +8,8 @@ export class OrdersController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async create(@Body() body: any) {
-    return this.ordersService.create(body.order, body.detail);
+  async create(@Body() newOrder: CreateOrderDto) {
+    return this.ordersService.addOrder(newOrder);
   }
 
   @Get()
@@ -17,7 +18,7 @@ export class OrdersController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.ordersService.findOne(id);
   }
 }

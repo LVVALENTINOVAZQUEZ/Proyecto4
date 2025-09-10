@@ -1,52 +1,38 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put, Query, UseGuards } from "@nestjs/common";
+// users.controller.ts
+import { Controller, Get, Post, Param, Body, Put, Delete, Query, ParseUUIDPipe } from "@nestjs/common";
 import { UsersService } from "./users.service";
 import { User } from "./users.entity";
+import { CreateUserDto } from "./dto/create-user.dto";
 import { validateUser } from "src/utils/validate";
-import { AuthGuard } from "../Auth/guards/auth.guard";
 
-@Controller('users')
-export class UsersController{
-    constructor(private readonly usersService: UsersService){}
-@Get()
-@HttpCode(HttpStatus.OK)
-// @UseGuards(AuthGuard)
- getUsersList(@Query('page') page: number = 1,
- @Query('limit') limit: number = 5,
-) {
-        return this.usersService.findAll(page, limit);
-    }
+@Controller("users")
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
 
-@Post()
-@HttpCode(HttpStatus.CREATED)
-addOne(@Body() createUser: User) {
-    if (validateUser(createUser)){
-        return this.usersService.addOne(createUser);
-    } else
-    return 'Usuario no válido';
-}
+  @Get()
+  async findAll(@Query("page") page = 1, @Query("limit") limit = 5) {
+    return await this.usersService.findAll(Number(page), Number(limit));
+  }
 
-@Get(':id')
-@HttpCode(HttpStatus.OK)
-// @UseGuards(AuthGuard)
-findOne(@Param('id') id: string) {
-    return this.usersService.findOne(id);
-}
+  @Get(":id")
+  async findOne(@Param("id", ParseUUIDPipe) id: string) {
+    return await this.usersService.findOne(id);
+  }
 
-@Put(':id')
-@HttpCode(HttpStatus.OK)
-// @UseGuards(AuthGuard)
-update(@Param('id') id: string, @Body() updateUser: User) {
-   
-     if (validateUser(updateUser)){
-        return this.usersService.update(id, updateUser);
-    } else
-    return 'Usuario no válido';
-}
+  @Post()
+  async addOne(@Body() createUser: CreateUserDto) {
+    return await this.usersService.addOne(createUser);
+  }
 
-@Delete(':id')
-@HttpCode(HttpStatus.OK)
-// @UseGuards(AuthGuard)
-remove(@Param('id') id: string) {
-    return this.usersService.remove(id);
-}
+  
+
+  @Put(":id")
+  async update(@Param("id", ParseUUIDPipe) id: string, @Body() updateUser: CreateUserDto) {
+    return await this.usersService.update(id, updateUser);
+  }
+
+  @Delete(":id")
+  async remove(@Param("id", ParseUUIDPipe) id: string) {
+    return await this.usersService.remove(id);
+  }
 }

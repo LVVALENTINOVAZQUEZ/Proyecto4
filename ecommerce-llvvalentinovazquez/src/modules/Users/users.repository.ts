@@ -1,73 +1,150 @@
-import { identity } from "rxjs";
-import { User } from "./users.entity";
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from './users.entity';
 
+// Exportamos el tipo para usarlo también en el servicio
+export type UserWithOrdersSummary = Omit<User, 'password' | 'isAdmin' | 'orders'> & {
+  orders: { id: string; date: Date }[];
+};
+
+@Injectable()
 export class UsersRepository {
-    // Removed duplicate findByEmail method implementation.
-    private users: User[] = [
-        {
-           id: '1',
-           email: 'pepe@hotmail.com',
-           name: 'Pedro',
-           password: 'pass!1234',
-           address: 'calle falsa 123',
-           phone: 555123,
-           country: 'Mexico',
-           city: 'Mexico',
+  constructor(
+    @InjectRepository(User)
+    private readonly usersRepo: Repository<User>,
+  ) {}
 
-        },
-        {
-           id:'2',
-           email: 'Carlos@hotmail.com',
-           name: 'Carlos',
-           password: 'pass!1234',
-           address: 'calle falsa 555',
-           phone: 5551234,
-           
-        }
-    ]
+  async findAll(page: number = 1, limit: number = 5): Promise<User[]> {
+    return this.usersRepo.find({
+      skip: (page - 1) * limit,
+      take: limit,
+      relations: ['orders'],
+    });
+  }
 
-    findAll(page: number = 1, limit: number = 5): User[] {
-        const startIndex = (page - 1) * limit;
-        return this.users.slice(startIndex, startIndex + limit);
-    }  
-    
-    findOne(id: string): User | undefined {
-        const userFound = this.users.find((user) => user.id == id)
-        return userFound;
+  async findOne(id: string): Promise<UserWithOrdersSummary | string> {
+    const user = await this.usersRepo.findOne({
+      where: { id },
+      relations: ['orders'],
+    });
+
+    if (!user) {
+      return 'Usuario no encontrado';
     }
 
-    findByEmail(email: string): User | undefined {
-        const userFound = this.users.find((user) => user.email == email)
-        return userFound;
-    }
+    const { password, isAdmin, orders, ...rest } = user;
 
-    addOne(newUser: User): string {
-        const newId = this.findAll().length + 1;
-        newUser.id = newId.toString();
-        this.users.push(newUser);
-        return `Usuario #${newUser.id} creado`;
-    }
+    return {
+      ...rest,
+      orders: orders.map(o => ({
+        id: o.id,
+        date: o.date
+      }))
+    };
+  }
 
-    update(id: string, updatedUser: User): string {
-        const index = this.users.findIndex((user) => user.id == id);
-    
+  async findByEmail(email: string): Promise<User | null> {
+    return this.usersRepo.findOne({
+      where: { email },
+      relations: ['orders'],
+    });
+  }
+async addOne(newUserData: Partial<User>): Promise<User> {
+  const user = this.usersRepo.create(newUserData);
+  return this.usersRepo.save(user);
+}
+  // async addOne(newUser: User): Promise<User> {
+  //   const user = this.usersRepo.create(newUser);
+  //   return this.usersRepo.save(user);
+  // }
 
-this.users[index].email = updatedUser.email
-this.users[index].name = updatedUser.name
-this.users[index].password = updatedUser.password
-this.users[index].address = updatedUser.address
-this.users[index].phone = updatedUser.phone
-this.users[index].country = updatedUser.country
-this.users[index].city = updatedUser.city
-    
-        return `Usuario #${index} actualizado`;
-    }
+  async update(id: string, updatedUser: Partial<User>): Promise<string> {
+    await this.usersRepo.update(id, updatedUser);
+    return `Usuario #${id} actualizado`;
+  }
 
-delete(id: string): string {
-    const index = this.users.findIndex((user) => user.id == id);
-    this.users.splice(index, 1);
-
+  async delete(id: string): Promise<string> {
+    await this.usersRepo.delete(id);
     return `Usuario #${id} eliminado`;
+  }
 }
-}
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// users.repository.ts
+// import { Injectable } from '@nestjs/common';
+// import { InjectRepository } from '@nestjs/typeorm';
+// import { Repository } from 'typeorm';
+// import { User } from './users.entity';
+
+// @Injectable()
+// export class UsersRepository {
+//   constructor(
+//     @InjectRepository(User)
+//     private readonly usersRepo: Repository<User>,
+//   ) {}
+
+//   async findAll(page: number = 1, limit: number = 5): Promise<User[]> {
+//     return this.usersRepo.find({
+//       skip: (page - 1) * limit,
+//       take: limit,
+//       relations: ['orders'],
+//     });
+//   }
+
+//   async findOne(id: string): Promise<User | null> {
+//     return this.usersRepo.findOne({
+//       where: { id },
+//       relations: ['orders'],
+//     });
+//   }
+
+//   async findByEmail(email: string): Promise<User | null> {
+//     return this.usersRepo.findOne({
+//       where: { email },
+//       relations: ['orders'],
+//     });
+//   }
+
+//   async addOne(newUser: User): Promise<User> {
+//     const user = this.usersRepo.create(newUser);
+//     return this.usersRepo.save(user);
+//   }
+
+//   async update(id: string, updatedUser: Partial<User>): Promise<string> {
+//     await this.usersRepo.update(id, updatedUser);
+//     return `Usuario #${id} actualizado`;
+//   }
+
+//   async delete(id: string): Promise<string> {
+//     await this.usersRepo.delete(id);
+//     return `Usuario #${id} eliminado`;
+//   }
+// }

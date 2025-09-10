@@ -1,36 +1,32 @@
 import { Injectable } from "@nestjs/common";
-import { UsersRepository } from "./users.repository";
+import { UsersRepository, UserWithOrdersSummary } from "./users.repository";
 import { User } from "./users.entity";
+import { CreateUserDto } from "./dto/create-user.dto";
 
 @Injectable()
 export class UsersService {
-    constructor(private readonly usersRepository: UsersRepository){}
-    
-findAll(page: number, limit: number): Omit<User, 'password'>[] {
-const allUsers = this.usersRepository.findAll(page, limit);    
-return allUsers.map(({password, ...rest}) => rest);
+  constructor(private readonly usersRepository: UsersRepository) {}
+
+  async findAll(page: number, limit: number): Promise<Omit<User, 'password'>[]> {
+    const allUsers = await this.usersRepository.findAll(page, limit);
+    return allUsers.map(({ password, ...rest }) => rest);
+  }
+
+async addOne(createUserDto: CreateUserDto): Promise<string> {
+  const newUser = await this.usersRepository.addOne(createUserDto);
+  return `Nuevo usuario creado con #${newUser.id}`;
 }
 
-addOne(createUser: User): string {
-    this.usersRepository.addOne(createUser);
-    return `Nuevo usuario creado con #${createUser.id}`; 
-}
 
-findOne(id: string): Omit<User, 'password'> | undefined {
-    const userFound = this.usersRepository.findOne(id);
-    if (userFound) {
-        const {password, ...rest} = userFound;
-        return rest;
-    }
-    return undefined;
-}
+  async findOne(id: string): Promise<UserWithOrdersSummary | string> {
+    return this.usersRepository.findOne(id);
+  }
 
-update(id: string, updateUser: User) {
+  async update(id: string, updateUser: Partial<User>): Promise<string> {
     return this.usersRepository.update(id, updateUser);
-}
+  }
 
-remove(id: string): string {
+  async remove(id: string): Promise<string> {
     return this.usersRepository.delete(id);
-
-}
+  }
 }

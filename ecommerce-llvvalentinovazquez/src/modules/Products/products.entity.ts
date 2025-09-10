@@ -48,7 +48,7 @@ export class Product {
   type: 'text',
   default: 'https://assets.soyhenry.com/LOGO-REDES-01_og.jpg'
   })
-  imaUrl: string;
+  imgUrl: string;
 
   @ManyToMany(() => OrderDetail, (orderDetail) => orderDetail.products)
   orderDetails: OrderDetail[];
