@@ -14,7 +14,7 @@ export class OrdersService {
     return this.ordersRepository.findAll();
   }
 
-  async findOne(id: string) {
+  async getOrder(id: string) {
     return this.ordersRepository.getOrder(id);
   }
 }

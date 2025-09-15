@@ -34,7 +34,8 @@ export class ProductsController {
   }
   
   @Get(':id')
-  @HttpCode(HttpStatus.OK)
+  // @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthGuard)
   async findOne(@Param('id', ParseUUIDPipe) id: string) {
     return await this.productsService.findOne(id);
   }
@@ -54,7 +55,7 @@ async findAllDefault() {
 
 
 @Post()
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
 @HttpCode(HttpStatus.CREATED)
 async addOne(@Body() createProduct: Product) {
   if (!validateProduct(createProduct)) return 'Producto no válido';
@@ -63,7 +64,7 @@ async addOne(@Body() createProduct: Product) {
 
 
 @Put(':id')
-@UseGuards(AuthGuard)
+// @UseGuards(AuthGuard)
 @HttpCode(HttpStatus.OK)
 async update(@Query('id', ParseUUIDPipe) id: string, @Body() updateProduct: Product) {
   return await this.productsService.update(id, updateProduct)
@@ -71,7 +72,7 @@ async update(@Query('id', ParseUUIDPipe) id: string, @Body() updateProduct: Prod
 
 
   @Delete(':id')
-  @UseGuards(AuthGuard)
+  // @UseGuards(AuthGuard)
   @HttpCode(HttpStatus.OK)
   async remove(@Param('id', ParseUUIDPipe) id: string) {
     return await this.productsService.remove(id);

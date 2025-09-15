@@ -31,6 +31,9 @@ export class CreateUserDto {
         message: 'Debe incluir al menos uno de los siguientes símbolos: !@#$%^&*'
     })
     password: string
+
+    @IsNotEmpty()
+    confirmPassword: string
     
 
     @IsNotEmpty()

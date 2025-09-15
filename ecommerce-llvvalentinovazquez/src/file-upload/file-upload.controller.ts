@@ -1,6 +1,7 @@
-import { Controller, FileTypeValidator, MaxFileSizeValidator, Param, ParseFilePipe, Post, UploadedFile, UseInterceptors} from '@nestjs/common';
+import { Controller, FileTypeValidator, MaxFileSizeValidator, Param, ParseFilePipe, Post, UploadedFile, UseGuards, UseInterceptors} from '@nestjs/common';
 import { FileUploadService } from './file-upload.service';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { AuthGuard } from 'src/modules/Auth/guards/auth.guard';
 
 
 
@@ -11,6 +12,7 @@ export class FileUploadController {
 
   @Post('uploadImage/:id')
   @UseInterceptors(FileInterceptor('file'))
+  @UseGuards(AuthGuard)
   async uploadProduct(
     @Param('id') id: string,
     @UploadedFile(
