@@ -26,7 +26,7 @@ export class UsersRepository {
   async findOne(id: string): Promise<UserWithOrdersSummary | string> {
     const user = await this.usersRepo.findOne({
       where: { id },
-      relations: ['orders'],
+      relations: {orders: true}
     });
 
     if (!user) {
@@ -45,9 +45,8 @@ export class UsersRepository {
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    return this.usersRepo.findOne({
-      where: { email },
-      relations: ['orders'],
+    return this.usersRepo.findOneBy({
+      email
     });
   }
 async addOne(newUserData: Partial<User>): Promise<User> {
@@ -63,7 +62,8 @@ async addOne(newUserData: Partial<User>): Promise<User> {
     await this.usersRepo.update(id, updatedUser);
     return `Usuario #${id} actualizado`;
   }
-
+//recuperar el usuario que ya se acyualizó para ppoder mostrar lo que se actualizó, 
+//sacar la propiedad password e isAdmin y devolver el usuario actualizado sin esas propiedades
   async delete(id: string): Promise<string> {
     await this.usersRepo.delete(id);
     return `Usuario #${id} eliminado`;

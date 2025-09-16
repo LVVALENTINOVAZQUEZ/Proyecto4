@@ -20,18 +20,18 @@ export class UsersController {
   }
   
 
-  @Get('me')
-@UseGuards(AuthGuard)
-async getMe(@Req() req: Request) {
-  const userId = (req as any).user?.id;
-  return await this.usersService.findOne(userId);
-}
+//   @Get('me')
+// @UseGuards(AuthGuard)
+// async getMe(@Req() req: Request) {
+//   const userId = (req as any).user?.id;
+//   return await this.usersService.findOne(userId);
+// }
 
-  // @Get(':id')
-  // @UseGuards(AuthGuard)
-  // async findOne(@Param('id', ParseUUIDPipe) id: string) {
-  //   return await this.usersService.findOne(id);
-  // }
+  @Get(':id')
+  @UseGuards(AuthGuard)
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return await this.usersService.findOne(id);
+  }
 
   // @Post()
   // async addOne(@Body() createUser: CreateUserDto) {
