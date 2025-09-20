@@ -1,4 +1,4 @@
-// users.controller.ts
+
 import { Controller, Get, Post, Param, Body, Put, Delete, Query, ParseUUIDPipe, UseGuards, Req } from "@nestjs/common";
 import { UsersService } from "./users.service";
 import { User } from "./users.entity";
@@ -9,6 +9,8 @@ import { RolesGuard } from "../Auth/guards/roles.guard";
 import { Roles } from "src/decorators/roles/roles.decorator";
 import { Role } from "src/enum/roles.enum";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
+import { UpdateUserDto } from "./dto/update-user.dto";
+import { UserWithOrdersSummary } from "./users.repository";
 
 
 @ApiTags('Usuarios - Endpoints')
@@ -34,12 +36,7 @@ export class UsersController {
   }
   
 
-//   @Get('me')
-// @UseGuards(AuthGuard)
-// async getMe(@Req() req: Request) {
-//   const userId = (req as any).user?.id;
-//   return await this.usersService.findOne(userId);
-// }
+
 
   @Get(':id')
   @UseGuards(AuthGuard)
@@ -47,10 +44,7 @@ export class UsersController {
     return await this.usersService.findOne(id);
   }
 
-  // @Post()
-  // async addOne(@Body() createUser: CreateUserDto) {
-  //   return await this.usersService.addOne(createUser);
-  // }
+
 
   
 
@@ -58,8 +52,9 @@ export class UsersController {
   @UseGuards(AuthGuard)
   async update(
     @Param("id", ParseUUIDPipe) id: string,
-     @Body() updateUser: CreateUserDto
-    ) {
+     @Body() updateUser: UpdateUserDto
+    ) : Promise<string | UserWithOrdersSummary> {
+
     return await this.usersService.update(id, updateUser);
   }
 

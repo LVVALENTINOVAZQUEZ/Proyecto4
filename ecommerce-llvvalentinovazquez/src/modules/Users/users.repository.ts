@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './users.entity';
+import * as bcrypt from 'bcrypt';
 
-// Exportamos el tipo para usarlo también en el servicio
+
 export type UserWithOrdersSummary = Omit<User, 'password' | 'isAdmin' | 'orders'> & {
   orders: { id: string; date: Date }[];
 };
@@ -54,25 +55,42 @@ async addOne(newUserData: Partial<User>): Promise<User> {
   const user = this.usersRepo.create(newUserData);
   return this.usersRepo.save(user);
 }
-  // async addOne(newUser: User): Promise<User> {
-  //   const user = this.usersRepo.create(newUser);
-  //   return this.usersRepo.save(user);
-  // }
+  
 
-  async update(id: string, updatedUser: Partial<User>): Promise<string> {
-    await this.usersRepo.update(id, updatedUser);
-    return `Usuario #${id} actualizado`;
-//  await this.usersRepository.update(id, updatedUser);
 
-//   const updatedUserEntity = await this.usersRepository.findOneBy({ id });
+async update(id: string, updatedUser: Partial<User>): Promise<UserWithOrdersSummary | string> {
+  const { confirmPassword, password, ...rest } = updatedUser as any;
 
-//   const { password, isAdmin, ...userWithoutPassword } = updatedUserEntity;
+  const userData: Partial<User> = { ...rest };
 
-//   return userWithoutPassword;
-
+ 
+  if (password) {
+    const saltRounds = 10;
+    userData.password = await bcrypt.hash(password, saltRounds);
   }
-//recuperar el usuario que ya se actualizó para poder mostrar lo que se actualizó, 
-//sacar la propiedad password e isAdmin y devolver el usuario actualizado sin esas propiedades
+
+  await this.usersRepo.update(id, userData);
+
+  const user = await this.usersRepo.findOne({
+    where: { id },
+    relations: { orders: true }
+  });
+
+  if (!user) {
+    return 'Usuario no encontrado';
+  }
+
+  const { password: _, isAdmin, orders, ...filtered } = user;
+
+  return {
+    ...filtered,
+    orders: orders?.map(o => ({
+      id: o.id,
+      date: o.date
+    })) || []
+  };
+}
+
   async delete(id: string): Promise<string> {
     await this.usersRepo.delete(id);
     return `Usuario #${id} eliminado`;
@@ -107,53 +125,3 @@ async addOne(newUserData: Partial<User>): Promise<User> {
 
 
 
-// users.repository.ts
-// import { Injectable } from '@nestjs/common';
-// import { InjectRepository } from '@nestjs/typeorm';
-// import { Repository } from 'typeorm';
-// import { User } from './users.entity';
-
-// @Injectable()
-// export class UsersRepository {
-//   constructor(
-//     @InjectRepository(User)
-//     private readonly usersRepo: Repository<User>,
-//   ) {}
-
-//   async findAll(page: number = 1, limit: number = 5): Promise<User[]> {
-//     return this.usersRepo.find({
-//       skip: (page - 1) * limit,
-//       take: limit,
-//       relations: ['orders'],
-//     });
-//   }
-
-//   async findOne(id: string): Promise<User | null> {
-//     return this.usersRepo.findOne({
-//       where: { id },
-//       relations: ['orders'],
-//     });
-//   }
-
-//   async findByEmail(email: string): Promise<User | null> {
-//     return this.usersRepo.findOne({
-//       where: { email },
-//       relations: ['orders'],
-//     });
-//   }
-
-//   async addOne(newUser: User): Promise<User> {
-//     const user = this.usersRepo.create(newUser);
-//     return this.usersRepo.save(user);
-//   }
-
-//   async update(id: string, updatedUser: Partial<User>): Promise<string> {
-//     await this.usersRepo.update(id, updatedUser);
-//     return `Usuario #${id} actualizado`;
-//   }
-
-//   async delete(id: string): Promise<string> {
-//     await this.usersRepo.delete(id);
-//     return `Usuario #${id} eliminado`;
-//   }
-// }

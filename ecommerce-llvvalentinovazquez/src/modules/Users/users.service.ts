@@ -22,7 +22,9 @@ async addOne(createUserDto: CreateUserDto): Promise<string> {
     return this.usersRepository.findOne(id);
   }
 
-  async update(id: string, updateUser: Partial<User>): Promise<string> {
+  async update(id: string, updateUser: Partial<User>
+
+  ): Promise<string | UserWithOrdersSummary> {
     return this.usersRepository.update(id, updateUser);
   }
 

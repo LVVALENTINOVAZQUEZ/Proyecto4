@@ -18,10 +18,7 @@ export class OrdersController {
     return await this.ordersService.addOrder(newOrder);
   }
 
-  // @Get()
-  // async findAll() {
-  //   return this.ordersService.findAll();
-  // }
+
 
   @Get(':id')
   @UseGuards(AuthGuard)
