@@ -10,6 +10,7 @@ export type UserWithOrdersSummary = Omit<User, 'password' | 'isAdmin' | 'orders'
 
 @Injectable()
 export class UsersRepository {
+  usersRepository: any;
   constructor(
     @InjectRepository(User)
     private readonly usersRepo: Repository<User>,
@@ -61,8 +62,16 @@ async addOne(newUserData: Partial<User>): Promise<User> {
   async update(id: string, updatedUser: Partial<User>): Promise<string> {
     await this.usersRepo.update(id, updatedUser);
     return `Usuario #${id} actualizado`;
+//  await this.usersRepository.update(id, updatedUser);
+
+//   const updatedUserEntity = await this.usersRepository.findOneBy({ id });
+
+//   const { password, isAdmin, ...userWithoutPassword } = updatedUserEntity;
+
+//   return userWithoutPassword;
+
   }
-//recuperar el usuario que ya se acyualizó para ppoder mostrar lo que se actualizó, 
+//recuperar el usuario que ya se actualizó para poder mostrar lo que se actualizó, 
 //sacar la propiedad password e isAdmin y devolver el usuario actualizado sin esas propiedades
   async delete(id: string): Promise<string> {
     await this.usersRepo.delete(id);

@@ -2,7 +2,11 @@ import { Controller, Get, Post, Param, Body, HttpCode, HttpStatus, ParseUUIDPipe
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-orders.dto';
 import { AuthGuard } from '../Auth/guards/auth.guard';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+
+@ApiTags('Gestión de órdenes de compra')
+@ApiBearerAuth()
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
