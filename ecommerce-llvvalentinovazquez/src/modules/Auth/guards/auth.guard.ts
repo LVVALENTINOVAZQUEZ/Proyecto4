@@ -56,18 +56,3 @@ export class AuthGuard implements CanActivate {
 
 
 
-//         const authHeader = request.headers.authorization
-    
-//         if (!authHeader) {
-//             throw new UnauthorizedException('El header de autorización es requerido');   
-
-//         }
-//         const email = authHeader.split(':')[0]
-//         const password = authHeader.split(':')[1]
-
-//         if (!email || !password) {
-//             throw new UnauthorizedException('Credenciales inválidas');   
-//         }
-
-//         return true;
-// }

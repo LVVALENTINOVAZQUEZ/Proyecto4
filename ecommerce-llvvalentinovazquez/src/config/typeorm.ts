@@ -2,10 +2,10 @@ import { registerAs } from '@nestjs/config'
 import { config as dotenvConfig } from 'dotenv'
 import { DataSource, DataSourceOptions } from 'typeorm'
 
-// Cargar variables desde el archivo .env
+
 dotenvConfig({ path: '.env' })
 
-// Configuración de la conexión
+
 const config = {
   type: 'postgres',
   host: `${process.env.DB_HOST}`,
@@ -19,8 +19,8 @@ const config = {
   synchronize: true,
 }
 
-// Exportar la configuración como módulo de NestJS
+
 export default registerAs('typeorm', () => config)
 
-// Crear la instancia de conexión para TypeORM
+
 export const connectionSource = new DataSource(config as DataSourceOptions)

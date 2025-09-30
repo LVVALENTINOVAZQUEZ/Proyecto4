@@ -46,24 +46,24 @@ export class ProductsRepository {
                 const categories = await this.categoriesRepository.find()
 
 
-           // NUEVO: Normalización del seeder para asegurar que sea un array
+           
         const productsData: any[] = Array.isArray(data) ? data : (data as any)?.default;
         if (!Array.isArray(productsData)) {
             console.error('❌ El seeder importado no es un array:', data);
             throw new Error('seeder.json no exporta un array válido');
         }
 
-        // NUEVO: Uso de for…of y comprobación si el producto ya existe
+       
         for (const element of productsData) {
             const relatedCategory = categories.find(
                 (category) => category.name === element.category,
             )
-              // NUEVO: Comprobación si el producto ya existe
+              
             const productExists = await this.productsRepository.findOne({
                 where: { name: element.name },
             })
 
-            if (!productExists) { // solo se inserta si no existe
+            if (!productExists) { 
                    const product = new Product()
                    product.name = element.name
                    product.description = element.description

@@ -16,7 +16,7 @@ export class CategoriesRepository {
   }
 
   async addCategories() {
-    // Comprobación para asegurarnos de que "data" sea un array
+   
     const categoriesData: any[] = Array.isArray(data)
       ? data
       : (data as any)?.default
