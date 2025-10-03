@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsEmail, IsNotEmpty, IsOptional, IsString, IsStrongPassword, Matches, MaxLength, MinLength } from "class-validator";
+import { IsEmail, IsEmpty, IsNotEmpty, IsOptional, IsString, IsStrongPassword, Matches, MaxLength, MinLength } from "class-validator";
 
 
 export class CreateUserDto {
@@ -77,6 +77,6 @@ export class CreateUserDto {
     city: string
     
    @ApiPropertyOptional({ description: 'Indica si el usuario es administrador', example: false })
-   @IsOptional()
+   @IsEmpty()
    isAdmin?: boolean;
 }
