@@ -40,7 +40,7 @@ export class ProductsController {
   }
   
   @Get(':id')
-  // @HttpCode(HttpStatus.OK)
+  @HttpCode(HttpStatus.OK)
   @UseGuards(AuthGuard)
   @ApiBearerAuth()
   async findOne(@Param('id', ParseUUIDPipe) id: string) {
