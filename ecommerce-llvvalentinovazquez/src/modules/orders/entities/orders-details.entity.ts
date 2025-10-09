@@ -1,6 +1,6 @@
 import { Column, Entity, JoinTable, ManyToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Order } from "./orders.entity";
-import { Product } from "src/modules/Products/products.entity";
+import { Product } from "../../Products/products.entity";
 import { ApiProperty } from "@nestjs/swagger";
 
 @Entity()

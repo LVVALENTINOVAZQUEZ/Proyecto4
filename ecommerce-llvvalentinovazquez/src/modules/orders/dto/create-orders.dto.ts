@@ -1,12 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { ArrayMinSize, IsArray, IsNotEmpty, isNotEmpty, IsUUID } from "class-validator";
-import { Product } from "src/modules/Products/products.entity";
+import { Product } from "../../Products/products.entity";
 
-// export class CreateOrderProductDto {
-//   @IsUUID()
-//   @IsNotEmpty()
-//   id: string;
-// }
 
 export class CreateOrderDto {
    @ApiProperty({

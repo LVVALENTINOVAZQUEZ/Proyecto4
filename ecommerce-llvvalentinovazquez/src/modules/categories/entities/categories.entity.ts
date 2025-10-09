@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { Product } from "src/modules/Products/products.entity";
+import { Product } from "../../Products/products.entity";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 

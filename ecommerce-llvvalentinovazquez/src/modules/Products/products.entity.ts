@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { Category } from "src/modules/categories/entities/categories.entity";
-import { OrderDetail } from "src/modules/orders/entities/orders-details.entity";
+import { Category } from "../categories/entities/categories.entity";
+import { OrderDetail } from "../orders/entities/orders-details.entity";
 import { Column, Entity, JoinColumn, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 
