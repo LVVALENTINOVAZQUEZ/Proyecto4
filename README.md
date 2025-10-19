@@ -28,16 +28,50 @@ Este proyecto busca simular un flujo completo de compra en línea, aplicando bue
    ```bash
    git clone https://github.com/LVVALENTINOVAZQUEZ/Proyecto4.git
 
-    **Instalar dependencias**
-   bash
-   ```npm install
+4.    **Instalar dependencias**
+  
+   ```bash
+    npm install
+   ```
 
-
+5. **Configurar variables de entorno en un archivo**
 ```env
-DB_USER=tu_usuario
-DB_PASSWORD=tu_password
 DB_HOST=localhost
-DB_NAME=proyecto4
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=tu_password
+DB_NAME=ecommerce
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
 JWT_SECRET=tu_clave_secreta
+PORT=3001
+```
+## ▶️ Cómo ejecutar localmente
 
-
+1. **Modo desarrollo con recarga automática**
+   ```bash
+   npm run start:dev
+   ```
+2. **Compilar TypeScript**
+   ```bash
+   npm run build
+   ```
+3. **Ejecutar build compilado**
+   ```bash
+   npm start
+   ```
+   ## 🧪 Testing
+1. **Ejecutar Test unitarios**
+   ```bash
+   npm test
+   ```
+2. **Test en modo Watch**
+   ```bash
+   npm run test:watch
+   ```
+  ## 📌 Notas adicionales
+- El proyecto usa **Cloudinary** para subir imágenes de productos.  
+- La autenticación se realiza con **JWT**, y el sistema incluye **roles y guards** para proteger rutas según el tipo de usuario.  
+- La documentación de la API está disponible vía **Swagger** en `/api`.
+- El proyecto incluye configuración completa para testing con **Jest**, **ts-jest** y **Supertest**, pero aún no se han implementado pruebas unitarias ni end-to-end.              
