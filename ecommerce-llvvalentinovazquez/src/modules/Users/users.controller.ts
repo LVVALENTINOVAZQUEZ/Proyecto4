@@ -38,6 +38,10 @@ export class UsersController {
 
 
 
+
+
+
+
   @Get(':id')
   @UseGuards(AuthGuard)
   async findOne(@Param('id', ParseUUIDPipe) id: string) {
@@ -57,6 +61,14 @@ export class UsersController {
 
     return await this.usersService.update(id, updateUser);
   }
+
+@Put(":id")
+updateUser(@Param("id") id: string, @Body()updateUser: UpdateUserDto) {
+  return this.usersService.update(id, updateUser);
+}
+
+
+
 
   @Delete(":id")
   @UseGuards(AuthGuard)

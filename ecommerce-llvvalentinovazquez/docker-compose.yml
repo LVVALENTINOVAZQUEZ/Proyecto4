@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # 1. Servicio de la Aplicación NestJS
+  app:
+    build: .
+    container_name: proyecto4_app
+    ports:
+      - "3000:3000"
+    environment:
+      # VARIABLES DE ENTORNO PARA NESTJS
+      # IMPORTANTE: Usamos 'db' (nombre del servicio de Postgres) en lugar de 'localhost'
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: admin1
+      DB_NAME: henry-m4
+      
+      CLOUDINARY_CLOUD_NAME: dx7yqm0pc
+      CLOUDINARY_API_KEY: 948561268453632
+      CLOUDINARY_API_SECRET: YkgY2SpYz7We3vhz5OFAw5rUePE
+      
+      JWT_SECRET: secreto17263
+      
+      PORT: 3000 
+    depends_on:
+      - db
+    # Usamos 'restart: always' para que se reinicie si falla
+    restart: always
+
+  # 2. Base de Datos (PostgreSQL)
+  db:
+    image: postgres:14-alpine
+    container_name: proyecto4_db
+    environment:
+      # VARIABLES DE INICIALIZACIÓN DE POSTGRES
+      POSTGRES_USER: postgres  # DB_USERNAME
+      POSTGRES_PASSWORD: admin1 # DB_PASSWORD
+      POSTGRES_DB: henry-m4     # DB_NAME
+    # ACT. 03: Persistencia de datos de Postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+
+  # 3. Cliente Gráfico (pgAdmin)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: proyecto4_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com 
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80" # PgAdmin accesible en http://localhost:5050
+    depends_on:
+      - db
+    restart: always
+
+# ACT. 03: Definición del Volumen para guardar los datos
+volumes:
+  postgres_data:

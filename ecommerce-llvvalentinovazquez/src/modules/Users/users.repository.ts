@@ -12,6 +12,7 @@ export type UserWithOrdersSummary = Omit<User, 'password' | 'isAdmin' | 'orders'
 @Injectable()
 export class UsersRepository {
   usersRepository: any;
+  repo: any;
   constructor(
     @InjectRepository(User)
     private readonly usersRepo: Repository<User>,
@@ -90,6 +91,18 @@ async update(id: string, updatedUser: Partial<User>): Promise<UserWithOrdersSumm
     })) || []
   };
 }
+
+  async findById(id: string): Promise<User | null> {
+    return this.repo.findOne({ where: { id } });
+  }
+
+  async updateUser(id: string, data: Partial<User>): Promise<User> {
+    await this.repo.update(id, data);
+    return this.findById(id); // ahora sí devuelve el usuario actualizado
+  }
+
+
+
 
   async delete(id: string): Promise<string> {
     await this.usersRepo.delete(id);

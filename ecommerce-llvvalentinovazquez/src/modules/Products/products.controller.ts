@@ -22,6 +22,10 @@ import { RolesGuard } from '../Auth/guards/roles.guard';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 
+
+
+
+
 @ApiTags('Products - Endpoints')
 @Controller('products')
 export class ProductsController {
