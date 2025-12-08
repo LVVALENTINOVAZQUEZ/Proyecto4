@@ -24,7 +24,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
-          context: ./ecommerce-llvalentinovazquez
-          file: ./ecommerce-llvalentinovazquez/Dockerfile
+          context: ecommerce-llvalentinovazquez
+          file: ecommerce-llvalentinovazquez/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/nest-demo:latest
