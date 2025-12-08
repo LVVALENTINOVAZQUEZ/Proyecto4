@@ -24,7 +24,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
         with:
-          context: ./ecommerce-llvalentinovazquez
-          file: ./ecommerce-llvalentinovazquez/Dockerfile
+          context: ${{ github.workspace }}/ecommerce-llvalentinovazquez
+          file: ${{ github.workspace }}/ecommerce-llvalentinovazquez/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/nestjs-app:latest
