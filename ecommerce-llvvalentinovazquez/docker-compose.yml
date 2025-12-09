@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # 1. Servicio de la Aplicación NestJS
   app:
-    build: .
+    image: lvvalentino/nest-demo:latest
     container_name: proyecto4_app
     ports:
       - "3000:3000"
@@ -31,6 +31,8 @@ services:
   # 2. Base de Datos (PostgreSQL)
   db:
     image: postgres:14-alpine
+    env_file:
+    - .env
     container_name: proyecto4_db
     environment:
       # VARIABLES DE INICIALIZACIÓN DE POSTGRES
